@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `policy_path`: the repository's quality policy adds repository-specific rules and never overrides the shared agent.
 
 ### Changed
+- Finding ids use one form per reviewer: `RBP-F<NNN>`, `RUS-F<NNN>` (rust-qa, was `QA-<NNN>`), `RSH-F<NNN>` (was `RSH-<NNN>`); `RBP-<NNN>` stays the practice id. The fix-round gate matches finding ids (`RBP-F*`, `BND-F*`, `RSH-F*`), and a subjective reviewer without `carry_forward_findings` is not dispatched in a fix round.
+- The scope-lock refusal is now raised by sc-compose 1.9.0's checked render (`ERR_RENDER_JSON_MALFORMED` at byte 0); the template tests and CI use sc-compose 1.9.0.
 - `rust-qa` at `phase_end` always requires artifact regeneration and runs `artifact_commands` (supplied by the orchestration profile) as the execution proof. Its assignment notes always carry the Result / `Ok(x)` / deletion-sweep checklist.
 
 ## [0.14.0] - 2026-10-26

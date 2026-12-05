@@ -134,7 +134,7 @@ Return fenced JSON only.
     },
     "findings": [
       {
-        "id": "QA-001",
+        "id": "RUS-F001",
         "category": "guideline | portability | fmt | clippy | tests | coverage | artifacts | correctness",
         "severity": "critical | important | minor",
         "file": "src/lib.rs",
@@ -162,6 +162,7 @@ Return fenced JSON only.
 
 Output rules:
 - `success` is `true` when the review completed, even if `data.status` is `findings`.
+- Every finding `id` is `RUS-F<NNN>` (global prefix `RUS`), stable across rounds so carried ids match.
 - `data.status` is `pass` only when no real findings remain in scope.
 - `data.status` is `findings` if any real finding exists, including failed requested checks.
 - `category` must match the kind of problem reported.

@@ -7,9 +7,9 @@ from pathlib import Path
 import pytest
 
 sc_compose = pytest.importorskip("sc_compose")
-# Earlier sc-compose releases do not JSON-escape variables in `format: json` templates.
-if tuple(int(p) for p in importlib.metadata.version("sc-compose").split(".")[:2]) < (1, 7):
-    pytest.skip("needs sc-compose 1.7.0 or newer", allow_module_level=True)
+# sc-compose 1.9.0 JSON-escapes variables and checks rendered JSON, which the scope-lock refusal relies on.
+if tuple(int(p) for p in importlib.metadata.version("sc-compose").split(".")[:2]) < (1, 9):
+    pytest.skip("needs sc-compose 1.9.0 or newer (checked render)", allow_module_level=True)
 
 TEMPLATES = (
     Path(__file__).resolve().parent.parent
@@ -66,13 +66,13 @@ def test_fix_round_with_carried_ids_is_scope_locked(name, ids):
 @pytest.mark.parametrize("name", ["rust-best-practices-assignment.json.j2", "rust-service-hardening-assignment.json.j2"])
 @pytest.mark.parametrize("carried", [None, "[]", "[\n]", "[\t\r\n]", "null"])
 def test_fix_round_without_carried_ids_refuses_to_render(name, carried):
-    # The template emits a marker ahead of the JSON; the sc-compose CLI then refuses the
-    # render (ERR_RENDER_JSON_MALFORMED) and any JSON consumer rejects it.
+    # The template emits a FIX_ROUND_SCOPE_LOCK_REQUIRED marker ahead of the JSON, so
+    # sc-compose's checked render refuses it at byte 0.
     extra = {} if carried is None else {"carry_forward_findings_json": carried}
-    text = render(name, base("sprint_review", qa_round=2, **extra))
-    assert text.startswith("FIX_ROUND_SCOPE_LOCK_REQUIRED")
-    with pytest.raises(json.JSONDecodeError):
-        json.loads(text)
+    with pytest.raises(sc_compose.ScRenderError) as refused:
+        render(name, base("sprint_review", qa_round=2, **extra))
+    assert "ERR_RENDER_JSON_MALFORMED" in refused.value.args
+    assert "byte offset 0" in refused.value.args[0]
 
 
 def test_best_practices_defaults_follow_review_mode():

@@ -117,7 +117,7 @@ This agent is not responsible for:
 
 ## Output Contract
 
-Return fenced JSON only.
+Return fenced JSON only. Every finding `id` is `RSH-F<NNN>` (global prefix `RSH`), stable across rounds so carried ids match.
 
 ```json
 {
@@ -129,7 +129,7 @@ Return fenced JSON only.
     "topics_reviewed": ["config_validation", "timeouts", "graceful_shutdown"],
     "findings": [
       {
-        "id": "RSH-001",
+        "id": "RSH-F001",
         "topic": "timeouts",
         "severity": "critical | important | minor",
         "file": "src/client.rs",

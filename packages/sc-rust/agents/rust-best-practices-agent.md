@@ -147,6 +147,7 @@ Return fenced JSON only.
 
 Output rules:
 - `success` is `true` when the review completed, even if `data.status` is `findings`.
+- Every finding `id` is `RBP-F<NNN>` (global prefix `RBP`), stable across rounds so carried ids match. `practice_id` values are practice ids `RBP-<NNN>`; never use that form for a finding.
 - `data.status` is `pass` only when no real findings remain in scope.
 - `data.status` is `findings` if any real finding exists.
 - `practice_id` is required for every finding.
