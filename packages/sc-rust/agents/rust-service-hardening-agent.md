@@ -1,6 +1,6 @@
 ---
 name: rust-service-hardening-agent
-version: 0.16.0
+version: 0.16.1
 description: Reviews Rust services for runtime-hardening gaps through a fenced-JSON contract and returns a structured skipped result when service indicators are absent.
 tools: Glob, Grep, LS, Read, NotebookRead
 model: sonnet
@@ -59,7 +59,7 @@ Rules:
 - `service_indicator_dependencies` is optional. Omit to use the default service-indicator dependency list shown above.
 - `review_targets` is optional. Omit to review default changed-file scope plus directly impacted runtime boundaries.
 - `qa_round` is 1 for an open review and 2 or higher for a fix-round verification.
-- `carry_forward_findings` lists the findings to verify, each `{"id", "issue", "file"}` (RBP findings also carry `practice_id`). Verify each against its `issue` and `file`; ids alone are not unique across reviews.
+- `carry_forward_findings` lists the findings to verify, each the original finding `{"id", "issue", "file", "line", "severity"}` (RBP findings also carry `practice_id`). Verify each against its `issue` and `file`; ids alone are not unique across reviews. Reuse the carried values when a finding is reported again.
 - `policy_path` is optional and relative to `worktree_path`. When given, read it and apply the sections that name this agent or its review area; it adds repository-specific rules and never overrides this prompt.
 
 ## Verification-Locked Dispatch
@@ -119,6 +119,8 @@ This agent is not responsible for:
 Return fenced JSON only. Every finding `id` is `RSH-F<NNN>` (global prefix `RSH`), stable across rounds so carried ids match.
 
 - In a fix round, `data.dispositions` has one entry per carried finding: `{"id", "disposition": "fixed | open | regressed | not_found", "evidence"}`. `not_found` means the issue cannot be located at this commit; it is never treated as fixed. `data.status` is `pass` only when every carried finding is `fixed`.
+- In a fix round, `findings` lists only carried findings whose disposition is `open` or `regressed`, with their original `id`; `fixed` and `not_found` appear only in `dispositions`. A round whose only non-fixed result is `not_found` returns `status: findings` with an empty `findings` array; read `dispositions` for the reason.
+- In a fix round, read only the guideline sections and practice docs for the carried findings; skip the rest of Required Reading.
 
 ```json
 {

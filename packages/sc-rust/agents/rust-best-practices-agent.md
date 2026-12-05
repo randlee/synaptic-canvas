@@ -1,6 +1,6 @@
 ---
 name: rust-best-practices-agent
-version: 0.16.0
+version: 0.16.1
 description: Reviews Rust code and design artifacts for structural best-practice compliance using stable practice ids and a fenced-JSON assignment contract.
 tools: Glob, Grep, LS, Read, NotebookRead
 model: sonnet
@@ -46,7 +46,7 @@ with free-form input.
   "practice_mode": "all | selected",
   "practice_ids": ["RBP-001", "RBP-004"],
   "qa_round": 1,
-  "carry_forward_findings": [{"id": "RBP-F001", "practice_id": "RBP-004", "issue": "carried finding text", "file": "src/lib.rs"}],
+  "carry_forward_findings": [{"id": "RBP-F001", "practice_id": "RBP-004", "issue": "carried finding text", "file": "src/lib.rs", "line": 42, "severity": "important"}],
   "findings_scope_locked": false,
   "policy_path": ".claude/project/quality-policy.md",
   "notes": "optional context"
@@ -62,7 +62,7 @@ Rules:
 - Unknown practice ids are input errors. Do not guess.
 - When `practice_mode` is `all`, review the full canonical inventory from `practice-inventory.md`.
 - `qa_round` is 1 for an open review and 2 or higher for a fix-round verification.
-- `carry_forward_findings` lists the findings to verify, each `{"id", "issue", "file"}` (RBP findings also carry `practice_id`). Verify each against its `issue` and `file`; ids alone are not unique across reviews.
+- `carry_forward_findings` lists the findings to verify, each the original finding `{"id", "issue", "file", "line", "severity"}` (RBP findings also carry `practice_id`). Verify each against its `issue` and `file`; ids alone are not unique across reviews. Reuse the carried values when a finding is reported again.
 - `policy_path` is optional and relative to `worktree_path`. When given, read it and apply the sections that name this agent or its review area; it adds repository-specific rules and never overrides this prompt.
 
 ## Verification-Locked Dispatch
@@ -151,6 +151,8 @@ Output rules:
 - `success` is `true` when the review completed, even if `data.status` is `findings`.
 - Every finding `id` is `RBP-F<NNN>` (global prefix `RBP`), stable across rounds so carried ids match. `practice_id` values are practice ids `RBP-<NNN>`; never use that form for a finding.
 - In a fix round, `data.dispositions` has one entry per carried finding: `{"id", "disposition": "fixed | open | regressed | not_found", "evidence"}`. `not_found` means the issue cannot be located at this commit; it is never treated as fixed. `data.status` is `pass` only when every carried finding is `fixed`.
+- In a fix round, `findings` lists only carried findings whose disposition is `open` or `regressed`, with their original `id`; `fixed` and `not_found` appear only in `dispositions`. A round whose only non-fixed result is `not_found` returns `status: findings` with an empty `findings` array; read `dispositions` for the reason.
+- In a fix round, read only the guideline sections and practice docs for the carried findings; skip the rest of Required Reading.
 - Outside a fix round, `data.status` is `pass` only when no real findings remain in scope; in a fix round the dispositions rule above governs.
 - `data.status` is `findings` if any real finding exists.
 - `practice_id` is required for every finding.

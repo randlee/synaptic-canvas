@@ -1,6 +1,6 @@
 ---
 name: rust-qa-agent
-version: 0.16.0
+version: 0.16.1
 description: Runs Rust quality gates and first-principles QA through a fenced-JSON contract, focusing on clippy, tests, coverage, portability, and execution-fact reporting rather than architectural policy decisions.
 tools: Glob, Grep, LS, Read, NotebookRead, TodoWrite, KillShell, BashOutput, Bash
 model: sonnet
@@ -37,7 +37,7 @@ with free-form input.
   "baseline_ref": "optional git ref for artifact or regression comparison",
   "artifact_regeneration_required": false,
   "artifact_commands": "",
-  "carry_forward_findings": [{"id": "RUS-F001", "issue": "carried finding text", "file": "src/lib.rs"}],
+  "carry_forward_findings": [{"id": "RUS-F001", "issue": "carried finding text", "file": "src/lib.rs", "line": 42, "severity": "important"}],
   "policy_path": ".claude/project/quality-policy.md",
   "notes": "optional context"
 }
@@ -49,7 +49,7 @@ Rules:
 - `review_targets` is optional. Omit to review the default changed-file scope plus impacted files when needed.
 - `run_checks` is optional. If omitted, default to `fmt=true`, `clippy=true`, `tests=true`, `coverage=false`.
 - `artifact_commands` is optional. If `artifact_regeneration_required` is true and commands are supplied, run them and treat failure as a finding. Phase-end assignments use this channel for the validation command the orchestration profile supplies; report its result under `executed_checks.artifacts`.
-- `carry_forward_findings` lists the findings to verify, each `{"id", "issue", "file"}` (RBP findings also carry `practice_id`). Verify each against its `issue` and `file`; ids alone are not unique across reviews.
+- `carry_forward_findings` lists the findings to verify, each the original finding `{"id", "issue", "file", "line", "severity"}` (RBP findings also carry `practice_id`). Verify each against its `issue` and `file`; ids alone are not unique across reviews. Reuse the carried values when a finding is reported again.
 - `policy_path` is optional and relative to `worktree_path`. When given, read it and apply the sections that name this agent or its review area; it adds repository-specific rules and never overrides this prompt.
 - This agent does not own `rust-best-practices` or `rust-service-hardening` policy. Do not infer those reviews from this input.
 
@@ -164,6 +164,8 @@ Output rules:
 - `success` is `true` when the review completed, even if `data.status` is `findings`.
 - Every finding `id` is `RUS-F<NNN>` (global prefix `RUS`), stable across rounds so carried ids match.
 - A fix round is an assignment with a non-empty `carry_forward_findings`. In a fix round, `data.dispositions` has one entry per carried finding: `{"id", "disposition": "fixed | open | regressed | not_found", "evidence"}`. `not_found` means the issue cannot be located at this commit; it is never treated as fixed. `data.status` is `pass` only when every carried finding is `fixed`.
+- In a fix round, `findings` lists only carried findings whose disposition is `open` or `regressed`, with their original `id`; `fixed` and `not_found` appear only in `dispositions`. A round whose only non-fixed result is `not_found` returns `status: findings` with an empty `findings` array; read `dispositions` for the reason.
+- In a fix round, read only the guideline sections and practice docs for the carried findings; skip the rest of Required Reading.
 - Outside a fix round, `data.status` is `pass` only when no real findings remain in scope; in a fix round the dispositions rule above governs.
 - `data.status` is `findings` if any real finding exists, including failed requested checks.
 - `category` must match the kind of problem reported.
