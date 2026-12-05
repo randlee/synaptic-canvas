@@ -5,6 +5,20 @@ All notable changes to the **sc-rust** package will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.16.0] - 2026-12-05
+
+From team-lead@atm-dev's first QA run with the 0.15.x templates in atm-core.
+
+### Changed
+- Fix rounds carry whole findings, each `{id, issue, file}` (RBP also `practice_id`), not bare ids: ids are not unique across reviews.
+- Every reviewer reports `data.dispositions` in a fix round, one per carried finding (`fixed | open | regressed | not_found`); `not_found` is never treated as fixed, and `status` is `pass` only when every carried finding is `fixed`.
+- `rust-best-practices` and `rust-service-hardening` assignments emit `qa_round`.
+- `policy_path` is relative to `worktree_path`; agents apply the sections that name them or their review area.
+- `guidelines.txt` is read for the sections that apply to the code under review, and whole only for `phase_end`.
+
+### Removed
+- `round_limit`, `changed_files` and `triage_records` from all three assignments and agents: no agent defined what they meant. Assignment templates are now 2.0.0.
+
 ## [0.15.1] - 2026-12-05
 
 ### Fixed

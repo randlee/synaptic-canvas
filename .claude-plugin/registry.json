@@ -21,7 +21,7 @@
         "scripts": 0,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.574192+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.784537+00:00"
     },
     {
       "name": "sc-ci-automation",
@@ -38,7 +38,7 @@
         "scripts": 1,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.575094+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.785470+00:00"
     },
     {
       "name": "sc-codex",
@@ -55,7 +55,7 @@
         "scripts": 2,
         "schemas": 2
       },
-      "lastUpdated": "2026-12-05T20:36:34.575950+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.786338+00:00"
     },
     {
       "name": "sc-coding-agent-hardening",
@@ -72,7 +72,7 @@
         "scripts": 0,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.576383+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.786769+00:00"
     },
     {
       "name": "sc-commit-push-pr",
@@ -89,7 +89,7 @@
         "scripts": 9,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.576994+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.787396+00:00"
     },
     {
       "name": "sc-delay-tasks",
@@ -106,7 +106,7 @@
         "scripts": 2,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.577570+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.787987+00:00"
     },
     {
       "name": "sc-docling-pdf",
@@ -123,7 +123,7 @@
         "scripts": 0,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.578361+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.788779+00:00"
     },
     {
       "name": "sc-gh-stack",
@@ -140,7 +140,7 @@
         "scripts": 5,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.579314+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.789752+00:00"
     },
     {
       "name": "sc-git-worktree",
@@ -157,7 +157,7 @@
         "scripts": 7,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.580188+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.790647+00:00"
     },
     {
       "name": "sc-github-issue",
@@ -174,7 +174,7 @@
         "scripts": 1,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.581205+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.791644+00:00"
     },
     {
       "name": "sc-just",
@@ -191,7 +191,7 @@
         "scripts": 0,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.582162+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.792873+00:00"
     },
     {
       "name": "sc-kanban",
@@ -208,7 +208,7 @@
         "scripts": 5,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.582868+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.793586+00:00"
     },
     {
       "name": "sc-launch-term",
@@ -225,7 +225,7 @@
         "scripts": 5,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.583723+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.794380+00:00"
     },
     {
       "name": "sc-launchpad",
@@ -242,7 +242,7 @@
         "scripts": 9,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.584570+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.795334+00:00"
     },
     {
       "name": "sc-manage",
@@ -259,7 +259,7 @@
         "scripts": 8,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.585268+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.796016+00:00"
     },
     {
       "name": "sc-refactory",
@@ -276,7 +276,7 @@
         "scripts": 10,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.586335+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.797081+00:00"
     },
     {
       "name": "sc-repomix-nuget",
@@ -293,7 +293,7 @@
         "scripts": 3,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.586973+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.797729+00:00"
     },
     {
       "name": "sc-roslyn-diff",
@@ -310,11 +310,11 @@
         "scripts": 6,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.587626+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.798390+00:00"
     },
     {
       "name": "sc-rust",
-      "version": "0.15.1",
+      "version": "0.16.0",
       "description": "Rust development toolkit: idiomatic guidelines, service hardening guidance, design pattern enforcement, and specialized agents for architecture, code review, exploration, implementation, and QA. Includes cross-platform portability guidelines for Ubuntu, macOS, and Windows.\n",
       "author": "randlee",
       "license": "MIT",
@@ -327,7 +327,7 @@
         "scripts": 0,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.588682+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.799456+00:00"
     },
     {
       "name": "sc-startup",
@@ -344,7 +344,7 @@
         "scripts": 1,
         "schemas": 0
       },
-      "lastUpdated": "2026-12-05T20:36:34.589354+00:00"
+      "lastUpdated": "2026-12-05T20:51:40.800149+00:00"
     }
   ],
   "metadata": {
@@ -355,6 +355,6 @@
     "totalScripts": 74,
     "totalSchemas": 2
   },
-  "generated": "2026-12-05T20:36:34.589360+00:00",
-  "lastUpdated": "2026-12-05T20:36:34.589361+00:00"
+  "generated": "2026-12-05T20:51:40.800156+00:00",
+  "lastUpdated": "2026-12-05T20:51:40.800157+00:00"
 }

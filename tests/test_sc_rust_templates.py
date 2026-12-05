@@ -92,18 +92,26 @@ def test_best_practices_defaults_follow_review_mode():
         ("rust-service-hardening-assignment.json.j2", {"qa_round": 1}),
     ],
 )
-def test_prior_review_context_and_policy_path_render_as_json(name, extra):
-    context = {
-        "round_limit": True,
-        "changed_files": ["src/a.rs", 'src/"b".rs'],
-        "triage_records": ["RBP-W2-0001: kept"],
-        "policy_path": ".claude/project/quality-policy.md",
-    }
-    data = json.loads(render(name, base("sprint_review", **extra, **context)))
-    assert data["round_limit"] is True
-    assert data["changed_files"] == context["changed_files"]
-    assert data["triage_records"] == context["triage_records"]
-    assert data["policy_path"] == context["policy_path"]
+def test_policy_path_renders_and_undefined_context_inputs_are_gone(name, extra):
+    data = json.loads(render(name, base("sprint_review", **extra, policy_path=".claude/project/quality-policy.md")))
+    assert data["policy_path"] == ".claude/project/quality-policy.md"
+    for gone in ("round_limit", "changed_files", "triage_records"):
+        assert gone not in data
+
+
+@pytest.mark.parametrize("name", ["rust-best-practices-assignment.json.j2", "rust-service-hardening-assignment.json.j2"])
+@pytest.mark.parametrize("qa_round", [1, 3])
+def test_qa_round_is_emitted(name, qa_round):
+    carried = json.dumps([{"id": "X-F001", "issue": "carried issue", "file": "src/a.rs"}]) if qa_round > 1 else "[]"
+    data = json.loads(render(name, base("sprint_review", qa_round=qa_round, carry_forward_findings_json=carried)))
+    assert data["qa_round"] == qa_round
+
+
+def test_carried_findings_keep_their_text():
+    carried = [{"id": "RBP-F001", "practice_id": "RBP-004", "issue": "raw String id", "file": "src/lib.rs"}]
+    data = json.loads(render("rust-best-practices-assignment.json.j2", base("sprint_review", qa_round=2, carry_forward_findings_json=json.dumps(carried))))
+    assert data["carry_forward_findings"] == carried
+    assert data["findings_scope_locked"] is True
 
 
 def test_rust_qa_phase_end_requires_artifact_proof_and_keeps_checklist():
