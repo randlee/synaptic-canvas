@@ -32,12 +32,12 @@ The document also captures an explicit audit workflow, expected outputs, propose
 
 New packaged reference-note surfaces:
 
-- `[packages/sc-rust/skills/docs/README.md](../packages/sc-rust/skills/docs/README.md)`
-- `[packages/sc-rust/skills/universal/README.md](../packages/sc-rust/skills/universal/README.md)`
-- `[packages/sc-rust/skills/ux/README.md](../packages/sc-rust/skills/ux/README.md)`
-- `[packages/sc-rust/skills/resilience/README.md](../packages/sc-rust/skills/resilience/README.md)`
-- `[packages/sc-rust/skills/libs/ux/README.md](../packages/sc-rust/skills/libs/ux/README.md)`
-- `[packages/sc-rust/skills/libs/resilience/README.md](../packages/sc-rust/skills/libs/resilience/README.md)`
+- `[packages/sc-rust/skills/rust-development/docs/README.md](../packages/sc-rust/skills/rust-development/docs/README.md)`
+- `[packages/sc-rust/skills/rust-development/universal/README.md](../packages/sc-rust/skills/rust-development/universal/README.md)`
+- `[packages/sc-rust/skills/rust-development/ux/README.md](../packages/sc-rust/skills/rust-development/ux/README.md)`
+- `[packages/sc-rust/skills/rust-development/resilience/README.md](../packages/sc-rust/skills/rust-development/resilience/README.md)`
+- `[packages/sc-rust/skills/rust-development/libs/ux/README.md](../packages/sc-rust/skills/rust-development/libs/ux/README.md)`
+- `[packages/sc-rust/skills/rust-development/libs/resilience/README.md](../packages/sc-rust/skills/rust-development/libs/resilience/README.md)`
 
 These files provide anchor targets for guidance referenced by `[packages/sc-rust/skills/rust-development/guidelines.txt](../packages/sc-rust/skills/rust-development/guidelines.txt)`, including:
 

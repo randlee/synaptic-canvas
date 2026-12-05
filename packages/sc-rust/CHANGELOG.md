@@ -5,6 +5,11 @@ All notable changes to the **sc-rust** package will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.1] - 2026-12-05
+
+### Fixed
+- The guideline READMEs that `rust-development/guidelines.txt` links to (docs, libs/ux, libs/resilience, universal, ux, resilience) now install under `skills/rust-development/` instead of as five skill-less directories at the top of `.claude/skills/`; the links follow them.
+
 ## [0.15.0] - 2026-12-05
 
 ### Added
