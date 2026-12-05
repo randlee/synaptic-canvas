@@ -5,6 +5,15 @@ All notable changes to the **sc-rust** package will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.16.1] - 2026-12-05
+
+From team-lead@atm-dev's fix-round run in atm-core.
+
+### Changed
+- Carried findings are the original finding: `{id, issue, file, line, severity}` (RBP also `practice_id`); reported values are reused.
+- In a fix round, `findings` holds only carried findings that are `open` or `regressed`; `fixed` and `not_found` appear only in `dispositions`. A not_found-only round returns `status: findings` with an empty `findings` array.
+- In a fix round, reviewers read only the guideline sections and practice docs for the carried findings.
+
 ## [0.16.0] - 2026-12-05
 
 From team-lead@atm-dev's first QA run with the 0.15.x templates in atm-core.
