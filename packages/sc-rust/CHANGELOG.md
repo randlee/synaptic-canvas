@@ -5,6 +5,16 @@ All notable changes to the **sc-rust** package will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.0] - 2026-12-05
+
+### Added
+- `ruthless-boundary-qa` joins the fix-round dispatch gate and the `qa_round` rule; its findings use the `BND-*` prefix.
+- The three Rust reviewer assignments take the prior-review context quality-mgr already sends (`round_limit`, `changed_files`, `triage_records`) and `policy_path`, and the agents document them. `rust-qa` also takes `carry_forward_findings_json`.
+- `policy_path`: the repository's quality policy adds repository-specific rules and never overrides the shared agent.
+
+### Changed
+- `rust-qa` at `phase_end` always requires artifact regeneration and runs `artifact_commands` (supplied by the orchestration profile) as the execution proof. Its assignment notes always carry the Result / `Ok(x)` / deletion-sweep checklist.
+
 ## [0.14.0] - 2026-10-26
 
 ### Fixed
