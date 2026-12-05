@@ -5,6 +5,30 @@ All notable changes to the **sc-rust** package will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.0] - 2026-12-05
+
+### Added
+- `ruthless-boundary-qa` joins the fix-round dispatch gate and the `qa_round` rule; its findings use the `BND-*` prefix.
+- The three Rust reviewer assignments take the prior-review context quality-mgr already sends (`round_limit`, `changed_files`, `triage_records`) and `policy_path`, and the agents document them. `rust-qa` also takes `carry_forward_findings_json`.
+- `policy_path`: the repository's quality policy adds repository-specific rules and never overrides the shared agent.
+
+### Changed
+- Finding ids use one form per reviewer: `RBP-F<NNN>`, `RUS-F<NNN>` (rust-qa, was `QA-<NNN>`), `RSH-F<NNN>` (was `RSH-<NNN>`); `RBP-<NNN>` stays the practice id. The fix-round gate matches finding ids (`RBP-F*`, `BND-F*`, `RSH-F*`), and a subjective reviewer without `carry_forward_findings` is not dispatched in a fix round.
+- The scope-lock refusal is now raised by sc-compose 1.9.0's checked render (`ERR_RENDER_JSON_MALFORMED` at byte 0); the template tests and CI use sc-compose 1.9.0.
+- `rust-qa` at `phase_end` always requires artifact regeneration and runs `artifact_commands` (supplied by the orchestration profile) as the execution proof. Its assignment notes always carry the Result / `Ok(x)` / deletion-sweep checklist.
+
+## [0.14.0] - 2026-10-26
+
+### Fixed
+- The three quality-mgr assignment templates render again. They quoted each variable (`"{{ worktree_path }}"`) inside a `format: json` template, where sc-compose already emits every variable as a JSON value, so sc-compose 1.7.0 refused all three with `ERR_RENDER_JSON_MALFORMED`. Variables are now emitted unquoted.
+
+### Added
+- Fix-round scope lock for the subjective reviewers. `rust-best-practices-agent` and `rust-service-hardening-agent` accept `carry_forward_findings` and `findings_scope_locked`; a locked dispatch reports fixed, open or regressed for the carried ids only and puts any new observation in `notes`, so QA converges instead of trading each fixed finding for a new one.
+- Their assignment templates take a required `qa_round` and an optional `carry_forward_findings_json`. Above round 1 the render fails unless that reviewer's own carried ids are supplied.
+
+### Changed
+- `quality-mgr.rust.md` separates Sprint QA from Fix QA: a fix round dispatches only the reviewer that filed the finding, and the subjective reviewers run on a fix round only with an assigned finding of their own category (`RBP-*`, `RSH-*`). The examples pass `qa_round`.
+
 ## [Unreleased]
 
 ### Added

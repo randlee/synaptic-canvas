@@ -1,6 +1,6 @@
 ---
 name: rust-service-hardening-agent
-version: 0.13.0
+version: 0.15.0
 description: Reviews Rust services for runtime-hardening gaps through a fenced-JSON contract and returns a structured skipped result when service indicators are absent.
 tools: Glob, Grep, LS, Read, NotebookRead
 model: sonnet
@@ -44,6 +44,12 @@ with free-form input.
     "actix-web",
     "reqwest"
   ],
+  "carry_forward_findings": [],
+  "findings_scope_locked": false,
+  "round_limit": false,
+  "changed_files": [],
+  "triage_records": [],
+  "policy_path": ".claude/project/quality-policy.md",
   "notes": "optional context"
 }
 ```
@@ -54,6 +60,21 @@ Rules:
 - `topics` is optional. Omit to use the default topic set for the selected review mode.
 - `service_indicator_dependencies` is optional. Omit to use the default service-indicator dependency list shown above.
 - `review_targets` is optional. Omit to review default changed-file scope plus directly impacted runtime boundaries.
+- `round_limit`, `changed_files` and `triage_records` are optional prior-review context, not a substitute for re-verification.
+- `policy_path` is optional. When given, read it and apply the repository's rules for this agent; it adds repository-specific rules and never overrides this prompt.
+
+## Verification-Locked Dispatch
+
+When `findings_scope_locked` is `true` (equivalently,
+`carry_forward_findings` is non-empty), verify only the assigned pre-existing
+`RSH-*` findings for this round:
+
+- restrict the canonical `findings` array to assigned finding ids
+- report each assigned finding as fixed, open, or regressed with evidence
+- record unrelated observations only in `notes` for later triage
+- do not turn an unsolicited observation into a finding for this locked round
+
+When `findings_scope_locked` is absent or `false`, review normally.
 
 ## Review Process
 
@@ -93,9 +114,10 @@ This agent is not responsible for:
 - The pre-existing/new distinction is informational only.
 - Every finding must include `file:line` when a concrete file location exists, plus a remediation note.
 
+
 ## Output Contract
 
-Return fenced JSON only.
+Return fenced JSON only. Every finding `id` is `RSH-F<NNN>` (global prefix `RSH`), stable across rounds so carried ids match.
 
 ```json
 {
@@ -107,7 +129,7 @@ Return fenced JSON only.
     "topics_reviewed": ["config_validation", "timeouts", "graceful_shutdown"],
     "findings": [
       {
-        "id": "RSH-001",
+        "id": "RSH-F001",
         "topic": "timeouts",
         "severity": "critical | important | minor",
         "file": "src/client.rs",
