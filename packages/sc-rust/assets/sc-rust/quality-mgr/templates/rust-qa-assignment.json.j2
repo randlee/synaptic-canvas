@@ -1,6 +1,6 @@
 ---
 name: rust-qa-assignment
-version: 1.1.0
+version: 1.2.0
 description: Render a fenced-JSON assignment for rust-qa-agent.
 format: json
 required_variables:
@@ -8,6 +8,11 @@ required_variables:
   - worktree_path
   - review_targets
 optional_variables:
+  - round_limit
+  - changed_files
+  - triage_records
+  - policy_path
+  - carry_forward_findings_json
   - fmt
   - clippy
   - tests
@@ -17,6 +22,11 @@ optional_variables:
   - artifact_commands
   - notes
 defaults:
+  round_limit: false
+  changed_files: []
+  triage_records: []
+  policy_path: ""
+  carry_forward_findings_json: "[]"
   fmt: true
   clippy: true
   tests: true
@@ -37,7 +47,12 @@ defaults:
     "coverage": {% if coverage == true %}true{% elif coverage == false %}false{% elif review_mode == "phase_end" %}true{% else %}false{% endif %}
   },
   "baseline_ref": {{ baseline_ref }},
-  "artifact_regeneration_required": {% if artifact_regeneration_required %}true{% else %}false{% endif %},
+  "artifact_regeneration_required": {% if review_mode == "phase_end" or artifact_regeneration_required %}true{% else %}false{% endif %},
   "artifact_commands": {{ artifact_commands }},
-  "notes": {{ notes }}
+  "round_limit": {% if round_limit %}true{% else %}false{% endif %},
+  "changed_files": [{% for file in changed_files %}{{ file }}{% if not loop.last %}, {% endif %}{% endfor %}],
+  "triage_records": [{% for record in triage_records %}{{ record }}{% if not loop.last %}, {% endif %}{% endfor %}],
+  "policy_path": {{ policy_path }},
+  "carry_forward_findings": {{ carry_forward_findings_json | safe }},
+  "notes": {{ "Checklist: scan for infallible Result<T, E> shapes; check for Ok(x) as the sole return path in Result-returning functions; for deletion sprints, search the whole workspace for every removed legacy construct family named in the sprint doc, not just touched files." ~ (" " ~ notes if notes else "") }}
 }

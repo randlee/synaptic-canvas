@@ -46,6 +46,10 @@ with free-form input.
   ],
   "carry_forward_findings": [],
   "findings_scope_locked": false,
+  "round_limit": false,
+  "changed_files": [],
+  "triage_records": [],
+  "policy_path": ".claude/project/quality-policy.md",
   "notes": "optional context"
 }
 ```
@@ -56,6 +60,8 @@ Rules:
 - `topics` is optional. Omit to use the default topic set for the selected review mode.
 - `service_indicator_dependencies` is optional. Omit to use the default service-indicator dependency list shown above.
 - `review_targets` is optional. Omit to review default changed-file scope plus directly impacted runtime boundaries.
+- `round_limit`, `changed_files` and `triage_records` are optional prior-review context, not a substitute for re-verification.
+- `policy_path` is optional. When given, read it and apply the repository's rules for this agent; it adds repository-specific rules and never overrides this prompt.
 
 ## Verification-Locked Dispatch
 

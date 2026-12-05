@@ -82,3 +82,33 @@ def test_best_practices_defaults_follow_review_mode():
     assert sprint["practice_ids"] == ["RBP-001", "RBP-004", "RBP-006", "RBP-007"]
     assert phase_end["practice_mode"] == "all"
     assert phase_end["practice_ids"] == []
+
+
+@pytest.mark.parametrize(
+    "name, extra",
+    [
+        ("rust-qa-assignment.json.j2", {}),
+        ("rust-best-practices-assignment.json.j2", {"qa_round": 1}),
+        ("rust-service-hardening-assignment.json.j2", {"qa_round": 1}),
+    ],
+)
+def test_prior_review_context_and_policy_path_render_as_json(name, extra):
+    context = {
+        "round_limit": True,
+        "changed_files": ["src/a.rs", 'src/"b".rs'],
+        "triage_records": ["RBP-W2-0001: kept"],
+        "policy_path": ".claude/project/quality-policy.md",
+    }
+    data = json.loads(render(name, base("sprint_review", **extra, **context)))
+    assert data["round_limit"] is True
+    assert data["changed_files"] == context["changed_files"]
+    assert data["triage_records"] == context["triage_records"]
+    assert data["policy_path"] == context["policy_path"]
+
+
+def test_rust_qa_phase_end_requires_artifact_proof_and_keeps_checklist():
+    data = json.loads(render("rust-qa-assignment.json.j2", base("phase_end", artifact_commands="make check", notes="extra")))
+    assert data["artifact_regeneration_required"] is True
+    assert data["artifact_commands"] == "make check"
+    assert data["notes"].startswith("Checklist: scan for infallible Result<T, E> shapes")
+    assert data["notes"].endswith(" extra")

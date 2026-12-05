@@ -47,6 +47,10 @@ with free-form input.
   "practice_ids": ["RBP-001", "RBP-004"],
   "carry_forward_findings": ["optional/pre-existing finding ids assigned for verification this round"],
   "findings_scope_locked": false,
+  "round_limit": false,
+  "changed_files": [],
+  "triage_records": [],
+  "policy_path": ".claude/project/quality-policy.md",
   "notes": "optional context"
 }
 ```
@@ -59,6 +63,8 @@ Rules:
 - `practice_ids` must be non-empty when `practice_mode` is `selected`.
 - Unknown practice ids are input errors. Do not guess.
 - When `practice_mode` is `all`, review the full canonical inventory from `practice-inventory.md`.
+- `round_limit`, `changed_files` and `triage_records` are optional prior-review context, not a substitute for re-verification.
+- `policy_path` is optional. When given, read it and apply the repository's rules for this agent; it adds repository-specific rules and never overrides this prompt.
 
 ## Verification-Locked Dispatch
 
