@@ -37,7 +37,7 @@ with free-form input.
   "baseline_ref": "optional git ref for artifact or regression comparison",
   "artifact_regeneration_required": false,
   "artifact_commands": "",
-  "carry_forward_findings": [],
+  "carry_forward_findings": [{"id": "RUS-F001", "issue": "carried finding text", "file": "src/lib.rs"}],
   "policy_path": ".claude/project/quality-policy.md",
   "notes": "optional context"
 }
@@ -129,6 +129,9 @@ Return fenced JSON only.
         "command": "optional artifact command block"
       }
     },
+    "dispositions": [
+      {"id": "RUS-F001", "disposition": "fixed | open | regressed | not_found", "evidence": "fix-round only; omit or [] in an open review"}
+    ],
     "findings": [
       {
         "id": "RUS-F001",
@@ -160,8 +163,8 @@ Return fenced JSON only.
 Output rules:
 - `success` is `true` when the review completed, even if `data.status` is `findings`.
 - Every finding `id` is `RUS-F<NNN>` (global prefix `RUS`), stable across rounds so carried ids match.
-- In a fix round, `data.dispositions` has one entry per carried finding: `{"id", "disposition": "fixed | open | regressed | not_found", "evidence"}`. `not_found` means the issue cannot be located at this commit; it is never treated as fixed. `data.status` is `pass` only when every carried finding is `fixed`.
-- `data.status` is `pass` only when no real findings remain in scope.
+- A fix round is an assignment with a non-empty `carry_forward_findings`. In a fix round, `data.dispositions` has one entry per carried finding: `{"id", "disposition": "fixed | open | regressed | not_found", "evidence"}`. `not_found` means the issue cannot be located at this commit; it is never treated as fixed. `data.status` is `pass` only when every carried finding is `fixed`.
+- Outside a fix round, `data.status` is `pass` only when no real findings remain in scope; in a fix round the dispositions rule above governs.
 - `data.status` is `findings` if any real finding exists, including failed requested checks.
 - `category` must match the kind of problem reported.
 - Findings must be ordered by severity, then by remediation priority.

@@ -43,7 +43,7 @@ A fix is not a sprint review. Only the agent necessary to confirm its original
 finding is dispatched, normally the filing reviewer. Do not automatically
 launch rust-qa-agent, best-practices, hardening, or another reviewer merely
 because Rust code or tests changed. The verifier runs the focused checks needed
-to confirm the original acceptance criterion and reports fixed/open/regressed
+to confirm the original acceptance criterion and reports fixed/open/regressed/not_found
 for that finding only. It files no new findings. Required CI is separate.
 
 #### Fix-Round Dispatch Gate for Subjective Reviewers

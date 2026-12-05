@@ -69,7 +69,7 @@ When `findings_scope_locked` is `true` (equivalently,
 `RSH-*` findings for this round:
 
 - restrict the canonical `findings` array to assigned finding ids
-- report each assigned finding as fixed, open, or regressed with evidence
+- report each assigned finding as fixed, open, regressed, or not_found with evidence
 - record unrelated observations only in `notes` for later triage
 - do not turn an unsolicited observation into a finding for this locked round
 
@@ -128,6 +128,9 @@ Return fenced JSON only. Every finding `id` is `RSH-F<NNN>` (global prefix `RSH`
     "review_mode": "sprint_review",
     "service_indicators_found": ["tokio", "#[tokio::main]", "axum::Router"],
     "topics_reviewed": ["config_validation", "timeouts", "graceful_shutdown"],
+    "dispositions": [
+      {"id": "RSH-F001", "disposition": "fixed | open | regressed | not_found", "evidence": "fix-round only; omit or [] in an open review"}
+    ],
     "findings": [
       {
         "id": "RSH-F001",

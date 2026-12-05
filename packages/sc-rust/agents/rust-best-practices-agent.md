@@ -69,7 +69,7 @@ Rules:
 
 When `findings_scope_locked` is `true` (equivalently, `carry_forward_findings` is non-empty), this dispatch is a fix-round re-check of specific pre-existing findings, not an open review. In this mode:
 
-- Review each assigned id as rigorously as ever and determine its disposition: fixed, open, or regressed.
+- Review each assigned id as rigorously as ever and determine its disposition: fixed, open, regressed, or not_found.
 - Restrict the `findings` array in your output strictly to entries whose `id` matches one of `carry_forward_findings`.
 - If you spot a real, unrelated best-practice violation while reviewing, do not add it to `findings`. Note it only under `notes` as an unsolicited out-of-scope observation for a future dedicated review pass.
 - This exists because this agent will surface *something* nearly every time it runs by design; scope-locking output during verification rounds is how QA stays convergent rather than trading each fixed finding for a new one.
@@ -116,6 +116,9 @@ Return fenced JSON only.
     "review_mode": "sprint_review",
     "practice_mode": "selected",
     "practices_reviewed": ["RBP-001", "RBP-004"],
+    "dispositions": [
+      {"id": "RBP-F001", "disposition": "fixed | open | regressed | not_found", "evidence": "fix-round only; omit or [] in an open review"}
+    ],
     "findings": [
       {
         "id": "RBP-F001",
@@ -148,7 +151,7 @@ Output rules:
 - `success` is `true` when the review completed, even if `data.status` is `findings`.
 - Every finding `id` is `RBP-F<NNN>` (global prefix `RBP`), stable across rounds so carried ids match. `practice_id` values are practice ids `RBP-<NNN>`; never use that form for a finding.
 - In a fix round, `data.dispositions` has one entry per carried finding: `{"id", "disposition": "fixed | open | regressed | not_found", "evidence"}`. `not_found` means the issue cannot be located at this commit; it is never treated as fixed. `data.status` is `pass` only when every carried finding is `fixed`.
-- `data.status` is `pass` only when no real findings remain in scope.
+- Outside a fix round, `data.status` is `pass` only when no real findings remain in scope; in a fix round the dispositions rule above governs.
 - `data.status` is `findings` if any real finding exists.
 - `practice_id` is required for every finding.
 - Findings must be ordered by severity, then remediation priority.

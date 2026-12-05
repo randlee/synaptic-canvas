@@ -19,7 +19,7 @@ From team-lead@atm-dev's first QA run with the 0.15.x templates in atm-core.
 ### Removed
 - `round_limit`, `changed_files` and `triage_records` from all three assignments and agents: no agent defined what they meant. Assignment templates are now 2.0.0.
 
- - 2026-12-05
+## [0.15.1] - 2026-12-05
 
 ### Fixed
 - The guideline READMEs that `rust-development/guidelines.txt` links to (docs, libs/ux, libs/resilience, universal, ux, resilience) now install under `skills/rust-development/` instead of as five skill-less directories at the top of `.claude/skills/`; the links follow them.
