@@ -45,7 +45,8 @@
         "architecture",
         "review",
         "hexagonal",
-        "agents"
+        "agents",
+        "rust"
       ],
       "category": "tools",
       "homepage": "https://github.com/randlee/hexide",
