@@ -72,8 +72,10 @@ For Rust phase-end review:
 Repository-specific values are settings, never remembered per dispatch. The helper is installed beside this supplement, at `assets/sc-rust/settings/sc_rust_settings.py` in the same tool folder (`.claude/`, `.codex/` or `.cursor/`). Read the settings once per QA run from the repository root (needs `uv`):
 
 ```bash
-uv run --script .claude/assets/sc-rust/settings/sc_rust_settings.py get qa
+uv run --script <tool folder>/assets/sc-rust/settings/sc_rust_settings.py get qa
 ```
+
+`<tool folder>` is the folder this supplement was installed in (`.claude`, `.codex` or `.cursor`).
 
 Exit 2 prints one JSON error whose `recovery` says what to set; report it to the lead and do not dispatch. On success, render every assignment with:
 
