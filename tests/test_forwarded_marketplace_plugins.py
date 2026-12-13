@@ -13,6 +13,7 @@ import pytest
 MARKETPLACE_PATH = Path(__file__).parent.parent / ".claude-plugin" / "marketplace.json"
 
 FORWARDED_PLUGINS = [
+    "hexide",
     "process-porn",
     "sc-lint-adoption",
     "sc-lint-version-adoption",
