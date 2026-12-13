@@ -1,6 +1,6 @@
 ---
 name: rust-service-hardening-agent
-version: 0.16.1
+version: 0.17.0
 description: Reviews Rust services for runtime-hardening gaps through a fenced-JSON contract and returns a structured skipped result when service indicators are absent.
 tools: Glob, Grep, LS, Read, NotebookRead
 model: sonnet
@@ -116,7 +116,7 @@ This agent is not responsible for:
 
 ## Output Contract
 
-Return fenced JSON only. Every finding `id` is `RSH-F<NNN>` (global prefix `RSH`), stable across rounds so carried ids match.
+Return fenced JSON only. Every finding `id` is the assignment's `finding_id_prefix` followed by `<NNN>` (default `RSH-F`, e.g. `RSH-F001`), stable across rounds so carried ids match.
 
 - In a fix round, `data.dispositions` has one entry per carried finding: `{"id", "disposition": "fixed | open | regressed | not_found", "evidence"}`. `not_found` means the issue cannot be located at this commit; it is never treated as fixed. `data.status` is `pass` only when every carried finding is `fixed`.
 - In a fix round, `findings` lists only carried findings whose disposition is `open` or `regressed`, with their original `id`; `fixed` and `not_found` appear only in `dispositions`. A round whose only non-fixed result is `not_found` returns `status: findings` with an empty `findings` array; read `dispositions` for the reason.

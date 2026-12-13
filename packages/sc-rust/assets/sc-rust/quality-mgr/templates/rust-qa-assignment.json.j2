@@ -1,6 +1,6 @@
 ---
 name: rust-qa-assignment
-version: 2.0.0
+version: 2.1.0
 description: Render a fenced-JSON assignment for rust-qa-agent.
 format: json
 required_variables:
@@ -9,6 +9,7 @@ required_variables:
   - review_targets
 optional_variables:
   - policy_path
+  - finding_id_prefix
   - carry_forward_findings_json
   - fmt
   - clippy
@@ -20,6 +21,7 @@ optional_variables:
   - notes
 defaults:
   policy_path: ""
+  finding_id_prefix: "RUS-F"
   carry_forward_findings_json: "[]"
   fmt: true
   clippy: true
@@ -44,6 +46,7 @@ defaults:
   "artifact_regeneration_required": {% if review_mode == "phase_end" or artifact_regeneration_required %}true{% else %}false{% endif %},
   "artifact_commands": {{ artifact_commands }},
   "policy_path": {{ policy_path }},
+  "finding_id_prefix": {{ finding_id_prefix }},
   "carry_forward_findings": {{ carry_forward_findings_json | safe }},
   "notes": {{ "Checklist: scan for infallible Result<T, E> shapes; check for Ok(x) as the sole return path in Result-returning functions; for deletion sprints, search the whole workspace for every removed legacy construct family named in the sprint doc, not just touched files." ~ (" " ~ notes if notes else "") }}
 }

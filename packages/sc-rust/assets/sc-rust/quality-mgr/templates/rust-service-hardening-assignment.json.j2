@@ -1,6 +1,6 @@
 ---
 name: rust-service-hardening-assignment
-version: 2.0.0
+version: 2.1.0
 description: Render a fenced-JSON assignment for rust-service-hardening-agent.
 format: json
 required_variables:
@@ -10,11 +10,13 @@ required_variables:
   - qa_round
 optional_variables:
   - policy_path
+  - finding_id_prefix
   - topics
   - carry_forward_findings_json
   - notes
 defaults:
   policy_path: ""
+  finding_id_prefix: "RSH-F"
   topics: []
   carry_forward_findings_json: "[]"
   notes: ""
@@ -41,5 +43,6 @@ defaults:
   "carry_forward_findings": {{ carry_forward_findings_json | safe }},
   "findings_scope_locked": {% if locked %}true{% else %}false{% endif %},
   "policy_path": {{ policy_path }},
+  "finding_id_prefix": {{ finding_id_prefix }},
   "notes": {{ notes }}
 }

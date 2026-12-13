@@ -120,3 +120,12 @@ def test_rust_qa_phase_end_requires_artifact_proof_and_keeps_checklist():
     assert data["artifact_commands"] == "make check"
     assert data["notes"].startswith("Checklist: scan for infallible Result<T, E> shapes")
     assert data["notes"].endswith(" extra")
+
+
+@pytest.mark.parametrize(
+    ("name", "default"),
+    [("rust-qa-assignment.json.j2", "RUS-F"), ("rust-best-practices-assignment.json.j2", "RBP-F"), ("rust-service-hardening-assignment.json.j2", "RSH-F")],
+)
+def test_finding_id_prefix_defaults_and_is_settable(name, default):
+    assert json.loads(render(name, base("sprint_review", qa_round=1)))["finding_id_prefix"] == default
+    assert json.loads(render(name, base("sprint_review", qa_round=1, finding_id_prefix="ATM-F")))["finding_id_prefix"] == "ATM-F"

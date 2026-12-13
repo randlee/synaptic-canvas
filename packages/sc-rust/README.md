@@ -87,3 +87,24 @@ Installed alongside the skills:
 | `assets/sc-rust/quality-mgr/templates/rust-best-practices-assignment.json.j2` | Renders fenced-JSON assignments for `rust-best-practices-agent` |
 | `assets/sc-rust/quality-mgr/templates/rust-service-hardening-assignment.json.j2` | Renders fenced-JSON assignments for `rust-service-hardening-agent` |
 | `assets/sc-rust/quality-mgr/templates/rust-qa-assignment.json.j2` | Renders fenced-JSON assignments for `rust-qa-agent` |
+
+## Repository Settings
+
+sc-rust reads repository-specific QA values from settings, never from each dispatch. The helper needs [`uv`](https://docs.astral.sh/uv/) and is installed at `assets/sc-rust/settings/sc_rust_settings.py` in each tool folder (`.claude/`, `.codex/`, `.cursor/`).
+
+**Required:** every Rust repository commits `.sc/sc-rust.toml`. Without `qa.policy_path`, QA stops with `SC_RUST.REQUIRED`.
+
+```toml
+[qa]
+policy_path = ".claude/project/quality-policy.md"   # required
+round_cap = 3
+
+[qa.phase_end]
+validate = ["just validate"]
+
+[qa.finding_ids]
+rust-qa-agent = "RUS-F"
+ruthless-boundary-qa = "BND-F"   # a repository-owned reviewer
+```
+
+Personal overrides go in `.sc/sc-rust.local.toml` (not committed) or `~/.sc/sc-rust.toml`; `init-user` writes the latter fully commented out, so package defaults keep applying. `sc_rust_settings.py show` lists each value and where it came from; `get qa.policy_path` exits 2 with the fix when a required value is unset.

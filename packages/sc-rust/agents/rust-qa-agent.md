@@ -1,6 +1,6 @@
 ---
 name: rust-qa-agent
-version: 0.16.1
+version: 0.17.0
 description: Runs Rust quality gates and first-principles QA through a fenced-JSON contract, focusing on clippy, tests, coverage, portability, and execution-fact reporting rather than architectural policy decisions.
 tools: Glob, Grep, LS, Read, NotebookRead, TodoWrite, KillShell, BashOutput, Bash
 model: sonnet
@@ -162,7 +162,7 @@ Return fenced JSON only.
 
 Output rules:
 - `success` is `true` when the review completed, even if `data.status` is `findings`.
-- Every finding `id` is `RUS-F<NNN>` (global prefix `RUS`), stable across rounds so carried ids match.
+- Every finding `id` is the assignment's `finding_id_prefix` followed by `<NNN>` (default `RUS-F`, e.g. `RUS-F001`), stable across rounds so carried ids match.
 - A fix round is an assignment with a non-empty `carry_forward_findings`. In a fix round, `data.dispositions` has one entry per carried finding: `{"id", "disposition": "fixed | open | regressed | not_found", "evidence"}`. `not_found` means the issue cannot be located at this commit; it is never treated as fixed. `data.status` is `pass` only when every carried finding is `fixed`.
 - In a fix round, `findings` lists only carried findings whose disposition is `open` or `regressed`, with their original `id`; `fixed` and `not_found` appear only in `dispositions`. A round whose only non-fixed result is `not_found` returns `status: findings` with an empty `findings` array; read `dispositions` for the reason.
 - In a fix round, read only the guideline sections and practice docs for the carried findings; skip the rest of Required Reading.
