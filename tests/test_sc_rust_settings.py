@@ -8,7 +8,7 @@ import pytest
 
 pytest.importorskip("sc_config")
 
-SCRIPT = Path(__file__).resolve().parent.parent / "packages" / "sc-rust" / "scripts" / "sc_rust_settings.py"
+SCRIPT = Path(__file__).resolve().parent.parent / "packages" / "sc-rust" / "assets" / "sc-rust" / "settings" / "sc_rust_settings.py"
 _spec = importlib.util.spec_from_file_location("sc_rust_settings", SCRIPT)
 settings = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(settings)
@@ -77,11 +77,18 @@ def test_unknown_key_is_an_error(dirs, capsys):
     assert code == 2 and out["error"]["code"] == "SC_RUST.UNKNOWN_KEY"
 
 
-def test_init_user_writes_defaults_once_and_they_load(dirs, capsys):
+def test_init_user_file_changes_nothing_until_edited(dirs, capsys):
+    repo, home = dirs
+    run(capsys, repo, home, "init-user")
+    assert run(capsys, repo, home, "get", "qa.round_cap") == (0, 3)
+    assert run(capsys, repo, home, "get", "qa.finding_ids.rust-qa-agent") == (0, "RUS-F")
+
+
+def test_init_user_writes_once_and_edits_load(dirs, capsys):
     repo, home = dirs
     code, out = run(capsys, repo, home, "init-user")
     assert code == 0 and out["written"] is True
-    (home / "sc-rust.toml").write_text((home / "sc-rust.toml").read_text().replace("round_cap = 3", "round_cap = 4"))
+    (home / "sc-rust.toml").write_text((home / "sc-rust.toml").read_text().replace("# [qa]\n# round_cap = 3", "[qa]\nround_cap = 4"))
     code, out = run(capsys, repo, home, "init-user")
     assert out["written"] is False
     assert "round_cap = 4" in (home / "sc-rust.toml").read_text()

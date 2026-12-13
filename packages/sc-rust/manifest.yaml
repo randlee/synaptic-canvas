@@ -59,9 +59,7 @@ artifacts:
     - assets/sc-rust/quality-mgr/templates/rust-qa-assignment.json.j2
     - assets/sc-rust/quality-mgr/templates/rust-best-practices-assignment.json.j2
     - assets/sc-rust/quality-mgr/templates/rust-service-hardening-assignment.json.j2
-  scripts:
-    - scripts/sc_shared.py
-    - scripts/sc_rust_settings.py
+    - assets/sc-rust/settings/sc_rust_settings.py
 
 # Installation policy
 install:
@@ -73,3 +71,4 @@ requires:
     - cargo >= 1.87
     - cargo-llvm-cov
     - sc-compose
+    - uv

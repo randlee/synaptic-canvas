@@ -15,7 +15,7 @@ replaces it.
 
   sc_rust_settings.py get [KEY]   resolved JSON for KEY (dotted), or all
   sc_rust_settings.py show        each value and the layer that set it
-  sc_rust_settings.py init-user   write the user defaults if absent
+  sc_rust_settings.py init-user   write a commented user settings file if absent
 
 Exit 0 on success, 2 on a settings error (one JSON object on stdout).
 """
@@ -46,24 +46,20 @@ DEFAULTS: dict = {
         },
     }
 }
-USER_DEFAULTS_TOML = f'''# sc-rust user defaults, written by `sc_rust_settings.py init-user`.
-# A repository overrides these in .sc/sc-rust.toml (committed).
-
-[qa]
-round_cap = 3
-
-[qa.policy_path]
-required = """{POLICY_REQUIRED}"""
-
-[qa.phase_end]
-# Commands rust-qa-agent runs on every phase_end review, e.g. ["just validate"].
-validate = []
-
-[qa.finding_ids]
-rust-qa-agent = "RUS-F"
-rust-best-practices-agent = "RBP-F"
-rust-service-hardening-agent = "RSH-F"
-'''
+USER_DEFAULTS_TOML = """# sc-rust user settings, written by `sc_rust_settings.py init-user`.
+# Every line is commented out: package defaults apply until you uncomment one,
+# so a newer sc-rust release still changes its own defaults.
+# A repository commits its values in .sc/sc-rust.toml; those override this file.
+#
+# [qa]
+# round_cap = 3
+#
+# [qa.phase_end]
+# validate = []
+#
+# [qa.finding_ids]
+# rust-qa-agent = "RUS-F"
+"""
 
 
 def emit(obj: object) -> None:

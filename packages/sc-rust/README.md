@@ -90,13 +90,9 @@ Installed alongside the skills:
 
 ## Repository Settings
 
-sc-rust reads repository-specific QA values from settings, never from each dispatch. After installing:
+sc-rust reads repository-specific QA values from settings, never from each dispatch. The helper needs [`uv`](https://docs.astral.sh/uv/) and is installed at `assets/sc-rust/settings/sc_rust_settings.py` in each tool folder (`.claude/`, `.codex/`, `.cursor/`).
 
-```bash
-uv run --script .claude/scripts/sc_rust_settings.py init-user   # user defaults in ~/.sc/sc-rust.toml
-```
-
-Commit the repository's values in `.sc/sc-rust.toml`:
+**Required:** every Rust repository commits `.sc/sc-rust.toml`. Without `qa.policy_path`, QA stops with `SC_RUST.REQUIRED`.
 
 ```toml
 [qa]
@@ -108,6 +104,7 @@ validate = ["just validate"]
 
 [qa.finding_ids]
 rust-qa-agent = "RUS-F"
+ruthless-boundary-qa = "BND-F"   # a repository-owned reviewer
 ```
 
-Personal overrides go in `.sc/sc-rust.local.toml` (not committed). `sc_rust_settings.py show` lists each value and where it came from; `get qa.policy_path` exits 2 with the fix when a required value is unset.
+Personal overrides go in `.sc/sc-rust.local.toml` (not committed) or `~/.sc/sc-rust.toml`; `init-user` writes the latter fully commented out, so package defaults keep applying. `sc_rust_settings.py show` lists each value and where it came from; `get qa.policy_path` exits 2 with the fix when a required value is unset.

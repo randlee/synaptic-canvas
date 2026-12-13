@@ -9,8 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Repository settings, so a consuming repository never passes its own values per dispatch (synaptic-canvas#155).
 
+**BREAKING:** a repository must commit `.sc/sc-rust.toml` with `qa.policy_path` (and `qa.phase_end.validate` for phase-end validation); without it every quality-mgr QA run stops at `SC_RUST.REQUIRED`. `uv` is now a runtime prerequisite.
+
 ### Added
-- `scripts/sc_rust_settings.py` (`uv run --script`, `sc-config-py>=0.5`): resolves sc-rust settings from package defaults, user (`~/.sc/sc-rust.toml`), project (`.sc/sc-rust.toml`, committed), local (`.sc/sc-rust.local.toml`) and `SC_RUST_*`. `get`, `show` (provenance) and `init-user` (writes user defaults). A required value unset reports how to set it.
+- `assets/sc-rust/settings/sc_rust_settings.py` (`uv run --script`, `sc-config-py>=0.5`): resolves sc-rust settings from package defaults, user (`~/.sc/sc-rust.toml`), project (`.sc/sc-rust.toml`, committed), local (`.sc/sc-rust.local.toml`) and `SC_RUST_*`. `get`, `show` (provenance) and `init-user` (writes a fully commented user file, so package defaults keep applying). A required value unset reports how to set it.
 - Settings `qa.policy_path` (required), `qa.phase_end.validate`, `qa.round_cap`, `qa.finding_ids.<reviewer>`.
 - `finding_id_prefix` in all three assignments (templates 2.1.0), defaulting to the previous prefixes.
 

@@ -69,20 +69,20 @@ For Rust phase-end review:
 
 ## Repository Settings
 
-Repository-specific values are settings, never remembered per dispatch. Read them once per QA run from the repository root:
+Repository-specific values are settings, never remembered per dispatch. The helper is installed beside this supplement, at `assets/sc-rust/settings/sc_rust_settings.py` in the same tool folder (`.claude/`, `.codex/` or `.cursor/`). Read the settings once per QA run from the repository root (needs `uv`):
 
 ```bash
-uv run --script .claude/scripts/sc_rust_settings.py get qa
+uv run --script .claude/assets/sc-rust/settings/sc_rust_settings.py get qa
 ```
 
 Exit 2 prints one JSON error whose `recovery` says what to set; report it to the lead and do not dispatch. On success, render every assignment with:
 
 - `policy_path` = `qa.policy_path`
-- `finding_id_prefix` = `qa.finding_ids.<reviewer>`
+- `finding_id_prefix` = `qa.finding_ids.<reviewer>`; a repository adds entries for its own reviewers (e.g. `ruthless-boundary-qa`)
 - on `phase_end` `rust-qa-agent`: `artifact_commands` = `qa.phase_end.validate` joined with ` && ` and `artifact_regeneration_required: true`; skip when the list is empty
 - escalate to the lead instead of dispatching when `qa_round` exceeds `qa.round_cap`
 
-A repository commits its values in `.sc/sc-rust.toml`; `uv run --script .claude/scripts/sc_rust_settings.py show` lists each value and the layer that set it.
+A repository commits its values in `.sc/sc-rust.toml`; `sc_rust_settings.py show` lists each value and the layer that set it.
 
 ## Rendering Assignments
 
