@@ -1,6 +1,6 @@
 ---
 name: rust-best-practices-agent
-version: 0.16.1
+version: 0.17.0
 description: Reviews Rust code and design artifacts for structural best-practice compliance using stable practice ids and a fenced-JSON assignment contract.
 tools: Glob, Grep, LS, Read, NotebookRead
 model: sonnet
@@ -149,7 +149,7 @@ Return fenced JSON only.
 
 Output rules:
 - `success` is `true` when the review completed, even if `data.status` is `findings`.
-- Every finding `id` is `RBP-F<NNN>` (global prefix `RBP`), stable across rounds so carried ids match. `practice_id` values are practice ids `RBP-<NNN>`; never use that form for a finding.
+- Every finding `id` is the assignment's `finding_id_prefix` followed by `<NNN>` (default `RBP-F`, e.g. `RBP-F001`), stable across rounds so carried ids match. `practice_id` values are practice ids `RBP-<NNN>`; never use that form for a finding.
 - In a fix round, `data.dispositions` has one entry per carried finding: `{"id", "disposition": "fixed | open | regressed | not_found", "evidence"}`. `not_found` means the issue cannot be located at this commit; it is never treated as fixed. `data.status` is `pass` only when every carried finding is `fixed`.
 - In a fix round, `findings` lists only carried findings whose disposition is `open` or `regressed`, with their original `id`; `fixed` and `not_found` appear only in `dispositions`. A round whose only non-fixed result is `not_found` returns `status: findings` with an empty `findings` array; read `dispositions` for the reason.
 - In a fix round, read only the guideline sections and practice docs for the carried findings; skip the rest of Required Reading.

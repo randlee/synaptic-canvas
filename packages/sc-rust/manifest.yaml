@@ -1,5 +1,5 @@
 name: sc-rust
-version: 0.16.1
+version: 0.17.0
 description: >
   Rust development toolkit: idiomatic guidelines, service hardening guidance,
   design pattern enforcement, and specialized agents for architecture, code review,
@@ -59,6 +59,9 @@ artifacts:
     - assets/sc-rust/quality-mgr/templates/rust-qa-assignment.json.j2
     - assets/sc-rust/quality-mgr/templates/rust-best-practices-assignment.json.j2
     - assets/sc-rust/quality-mgr/templates/rust-service-hardening-assignment.json.j2
+  scripts:
+    - scripts/sc_shared.py
+    - scripts/sc_rust_settings.py
 
 # Installation policy
 install:

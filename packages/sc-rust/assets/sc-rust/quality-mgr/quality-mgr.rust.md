@@ -53,7 +53,7 @@ issues even when the assigned fix is correct. Letting every fix round re-run
 them open-ended prevents QA from converging. The control point is scoped
 dispatch, not omission of findings that still require verification:
 
-- During a **fix round** (re-checking a previously fixed/assigned finding), only dispatch `rust-best-practices-agent`, `ruthless-boundary-qa` or `rust-service-hardening-agent` when there is a specific, already-triaged finding of that reviewer's own category (finding ids `RBP-F*`, `BND-F*` or `RSH-F*`) explicitly assigned to verify this round. If no such finding is in scope for the task, do not dispatch that reviewer at all this round.
+- During a **fix round** (re-checking a previously fixed/assigned finding), only dispatch `rust-best-practices-agent`, `ruthless-boundary-qa` or `rust-service-hardening-agent` when there is a specific, already-triaged finding filed by that same reviewer (match the carried finding's reviewer, never an id prefix: ids are repository settings) explicitly assigned to verify this round. If no such finding is in scope for the task, do not dispatch that reviewer at all this round.
 - When dispatching under that condition, pass `carry_forward_findings_json` populated with the assigned findings, each the original finding `{"id", "issue", "file", "line", "severity"}` (RBP also `practice_id`), so the rendered assignment sets `findings_scope_locked: true` — this instructs the reviewer to report a disposition for those ids only and to keep any unsolicited new observation out of its canonical `findings` output.
 - This gate does not apply to an initial/open `sprint_review` or `phase_end` review with no prior findings in scope — dispatch normally there, with `carry_forward_findings_json` omitted (defaults to `"[]"`, `findings_scope_locked: false`).
 - Do not fold an unsolicited new finding any reviewer surfaces during a scope-locked verification round into this round's findings. Surface it informationally to the lead for a future dedicated triage pass instead.
@@ -66,6 +66,23 @@ For Rust phase-end review:
 - always launch `rust-qa-agent`
 - launch `rust-best-practices-agent` in `phase_end` mode
 - launch `rust-service-hardening-agent` in `phase_end` mode when the repo or crate is service-like
+
+## Repository Settings
+
+Repository-specific values are settings, never remembered per dispatch. Read them once per QA run from the repository root:
+
+```bash
+uv run --script .claude/scripts/sc_rust_settings.py get qa
+```
+
+Exit 2 prints one JSON error whose `recovery` says what to set; report it to the lead and do not dispatch. On success, render every assignment with:
+
+- `policy_path` = `qa.policy_path`
+- `finding_id_prefix` = `qa.finding_ids.<reviewer>`
+- on `phase_end` `rust-qa-agent`: `artifact_commands` = `qa.phase_end.validate` joined with ` && ` and `artifact_regeneration_required: true`; skip when the list is empty
+- escalate to the lead instead of dispatching when `qa_round` exceeds `qa.round_cap`
+
+A repository commits its values in `.sc/sc-rust.toml`; `uv run --script .claude/scripts/sc_rust_settings.py show` lists each value and the layer that set it.
 
 ## Rendering Assignments
 
