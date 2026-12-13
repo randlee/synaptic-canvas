@@ -7,6 +7,10 @@ The marketplace platform version lives in `version.yaml` and is independent of
 package versions (see `docs/versioning-strategy.md`).
 
 ## [Unreleased]
+### Added
+- Forwarded `hexide` plugin in `marketplace.json` (#157): agents `hexide-design-architect` and
+  `hexide-reviewer` and skill `hexide-reviewing`, forwarded from `randlee/hexide` and installable as
+  `hexide@synaptic-canvas`.
 
 ## [0.14.0] - 2026-10-17
 ### Added

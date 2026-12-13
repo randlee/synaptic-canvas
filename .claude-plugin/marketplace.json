@@ -34,6 +34,30 @@
       }
     },
     {
+      "name": "hexide",
+      "description": "The agents hexide-design-architect (standing architect across leads and repositories) and hexide-reviewer (read-only review returning fenced JSON), and the hexide-reviewing skill that renders a review as an XHTML report. Hosted in randlee/hexide.",
+      "author": {
+        "name": "randlee"
+      },
+      "license": "MIT",
+      "keywords": [
+        "hexide",
+        "architecture",
+        "review",
+        "hexagonal",
+        "agents",
+        "rust"
+      ],
+      "category": "tools",
+      "homepage": "https://github.com/randlee/hexide",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/randlee/hexide.git",
+        "path": "plugins/hexide",
+        "ref": "main"
+      }
+    },
+    {
       "name": "sc-ai-cli",
       "source": "./packages/sc-ai-cli",
       "description": "AI-first CLI design toolkit: create, review, and harden JSON-first CLIs with MCP-ready contract seams, typed error contracts, auditable mutations, repeatable scaffolding patterns, and stateful simulator design guidance.\n",
